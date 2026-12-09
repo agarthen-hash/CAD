@@ -1,0 +1,17 @@
+# Betriebssystem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editoren
+.vscode/
+.idea/
+*.swp
+*~
+
+# Falls jemand doch Werkzeuge per npm installiert (die App selbst braucht das nicht)
+node_modules/
+
+# Lokale Testdateien und Exporte
+*.log
+/scratch/

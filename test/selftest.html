@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>CAD – Selbsttest</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 2rem; background: #15171c; color: #d8dce3; }
+    h1 { font-size: 1.3rem; }
+    #summary { font-weight: 600; margin-bottom: 1rem; }
+    .ok { color: #6fd3a0; }
+    .fail { color: #ff6b6b; }
+    li { margin: 2px 0; }
+    pre { margin: 2px 0 8px 1.5rem; color: #ff9b9b; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Selbsttest: Datenmodell, Undo/Redo, Fang</h1>
+  <div id="summary">läuft …</div>
+  <ul id="results"></ul>
+  <script type="module">
+    import { runAll } from './runner.js';
+    import './core.test.js';
+    import './snap.test.js';
+
+    const results = await runAll();
+    const list = document.getElementById('results');
+    for (const r of results) {
+      const li = document.createElement('li');
+      li.className = r.ok ? 'ok' : 'fail';
+      li.textContent = `${r.ok ? '✔' : '✘'} ${r.name}`;
+      list.append(li);
+      if (!r.ok) {
+        const pre = document.createElement('pre');
+        pre.textContent = r.error?.stack ?? String(r.error);
+        list.append(pre);
+        console.error(r.name, r.error);
+      }
+    }
+    const failed = results.filter((r) => !r.ok).length;
+    const summary = document.getElementById('summary');
+    summary.className = failed ? 'fail' : 'ok';
+    summary.textContent = failed
+      ? `${failed} von ${results.length} Tests fehlgeschlagen`
+      : `Alle ${results.length} Tests bestanden`;
+    document.title = `${failed ? '✘' : '✔'} CAD – Selbsttest`;
+  </script>
+</body>
+</html>
