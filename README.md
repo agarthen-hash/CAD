@@ -99,4 +99,4 @@ Code comments are written in German.
 
 ## License
 
-See [LICENSE](LICENSE).
+MIT – see [LICENSE](LICENSE).
