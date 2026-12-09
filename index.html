@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAD – parametrisches 2D-CAD im Browser</title>
+  <link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+  <header class="toolbar" role="toolbar" aria-label="Werkzeuge">
+    <span class="toolbar__brand">CAD <small>v0.1-dev</small></span>
+    <div class="toolbar__group">
+      <button type="button" data-tool="line" title="Linie (L)">Linie</button>
+    </div>
+    <div class="toolbar__group">
+      <button type="button" id="btn-undo" title="Rückgängig (Strg+Z)">↶ Rückgängig</button>
+      <button type="button" id="btn-redo" title="Wiederholen (Strg+Y)">↷ Wiederholen</button>
+    </div>
+    <div class="toolbar__group">
+      <button type="button" id="btn-home" title="Ansicht auf Ursprung zurücksetzen">⌂ Ansicht</button>
+    </div>
+    <a class="toolbar__link" href="test/selftest.html" target="_blank" rel="noopener">Selbsttest</a>
+  </header>
+
+  <main class="stage">
+    <canvas id="cad-canvas" aria-label="Zeichenfläche"></canvas>
+  </main>
+
+  <footer class="statusbar">
+    <span id="status-coords">X 0  Y 0</span>
+    <span id="status-snap">Fang: –</span>
+    <span id="status-grid"></span>
+    <span class="statusbar__snaps">
+      <label><input type="checkbox" data-snap="endpoint"> Endpunkt</label>
+      <label><input type="checkbox" data-snap="midpoint"> Mitte</label>
+      <label><input type="checkbox" data-snap="grid"> Raster</label>
+    </span>
+    <span id="status-hint" class="statusbar__hint"></span>
+  </footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
